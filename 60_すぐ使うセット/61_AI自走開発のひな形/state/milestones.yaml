@@ -1,0 +1,66 @@
+milestones:
+  - id: M0
+    name: intake_ready
+    state: open
+    weight_pct: 5
+    progress_pct: 0
+    exit_conditions:
+      - request_is_readable
+      - owner_is_known
+      - repo_is_known
+  - id: M1
+    name: requirements_ready
+    state: pending
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - must_have_features_defined
+      - out_of_scope_defined
+      - open_questions_listed
+  - id: M2
+    name: design_ready
+    state: pending
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - change_targets_defined
+      - test_points_defined
+  - id: M3
+    name: build_ready
+    state: pending
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - tasks_decomposed
+      - execution_order_defined
+  - id: M4
+    name: core_implementation_ready
+    state: pending
+    weight_pct: 30
+    progress_pct: 0
+    exit_conditions:
+      - main_use_case_works
+      - critical_tests_pass
+  - id: M5
+    name: release_candidate_ready
+    state: pending
+    weight_pct: 15
+    progress_pct: 0
+    exit_conditions:
+      - review_passed
+      - qa_has_no_critical_issue
+  - id: M6
+    name: production_ready
+    state: pending
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - deploy_or_delivery_done
+      - rollback_plan_checked
+  - id: M7
+    name: learning_captured
+    state: pending
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - lessons_written

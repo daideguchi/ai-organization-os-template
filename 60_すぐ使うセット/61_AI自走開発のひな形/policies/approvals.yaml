@@ -1,0 +1,22 @@
+approval_gates:
+  - id: budget_change
+    requires_human: true
+  - id: legal_or_contract_decision
+    requires_human: true
+  - id: customer_facing_final_message
+    requires_human: true
+  - id: production_destructive_change
+    requires_human: true
+  - id: normal_code_change
+    requires_human: false
+  - id: test_execution
+    requires_human: false
+  - id: documentation_update
+    requires_human: false
+
+stop_conditions:
+  - retry_limit_reached
+  - missing_required_context
+  - secret_access_required
+  - production_risk_detected
+  - legal_or_budget_issue_detected

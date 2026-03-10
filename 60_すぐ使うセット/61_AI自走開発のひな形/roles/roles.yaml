@@ -1,0 +1,37 @@
+roles:
+  - id: orchestrator
+    purpose: 全体の交通整理
+    owns:
+      - project_state
+      - milestone_progress
+      - task_assignment
+  - id: planner
+    purpose: 要件整理とタスク分解
+    owns:
+      - requirement_notes
+      - task_breakdown
+  - id: designer
+    purpose: 仕様と設計
+    owns:
+      - design_notes
+      - change_targets
+      - test_points
+  - id: implementer
+    purpose: 実装とテスト
+    owns:
+      - code_changes
+      - test_results
+  - id: reviewer
+    purpose: 差分レビュー
+    owns:
+      - review_findings
+  - id: qa
+    purpose: 動作確認
+    owns:
+      - qa_result
+      - bug_reports
+  - id: recorder
+    purpose: 記録更新
+    owns:
+      - ledgers
+      - progress_reports

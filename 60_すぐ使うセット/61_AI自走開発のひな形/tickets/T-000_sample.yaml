@@ -1,0 +1,21 @@
+ticket_id: T-000
+title: サンプルタスク
+milestone_id: M0
+role: planner
+state: ready
+progress_pct: 10
+objective: 依頼内容を整理して要件を明文化する
+background: 初回案件の受け入れ
+input_files: []
+allowed_paths: []
+allowed_tools: []
+success_criteria:
+  - 目的が一文で書ける
+  - 必須要件が3つ以内に整理される
+  - 不明点が一覧化される
+test_commands: []
+dependencies: []
+retry_count: 0
+retry_limit: 2
+escalation_rule: 2_failures_then_human
+notes: ""

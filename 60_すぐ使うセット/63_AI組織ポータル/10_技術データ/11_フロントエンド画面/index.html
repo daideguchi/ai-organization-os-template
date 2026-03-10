@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI組織 本部ポータル</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      /* Refined Cinematic Palette */
+      --bg-gradient-start: #f8f6f0;
+      --bg-gradient-end: #e8e3d5;
+      --panel-bg: rgba(255, 255, 255, 0.65);
+      --panel-border: rgba(255, 255, 255, 0.4);
+      --text-main: #2d3748;
+      --text-sub: #718096;
+      --accent-teal: #2c7a7b;
+      --accent-teal-light: #e6fffa;
+      --accent-amber: #d69e2e;
+      --accent-amber-light: #fffff0;
+      --accent-rose: #97266d;
+      --accent-rose-light: #fff5f7;
+      --success: #2f855a;
+      --success-light: #f0fff4;
+      --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 260px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid var(--panel-border);
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .brand-icon {
+      font-size: 28px;
+    }
+
+    .brand-text {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .nav-item.active {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      color: var(--accent-teal);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      opacity: 0.8;
+    }
+
+    .user-profile {
+      padding-top: 24px;
+      border-top: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--text-main);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex-grow: 1;
+      padding: 24px 32px;
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--success-light);
+      color: var(--success);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(47, 133, 90, 0.7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(47, 133, 90, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(47, 133, 90, 0);
+      }
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-panel:hover {
+      box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.1);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    /* Progress UI */
+    .progress-wrapper {
+      margin-top: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      height: 16px;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-teal), #38b2ac);
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Activity Cards */
+    .activity-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      min-height: 100%;
+    }
+
+    .ai-avatar {
+      font-size: 24px;
+      width: 48px;
+      height: 48px;
+      background: var(--accent-teal-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .activity-details h4 {
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .activity-role {
+      font-size: 12px;
+      color: var(--accent-teal);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .activity-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* Inbox / Decision Need */
+    .inbox-card {
+      background: #ffffff;
+      border: 2px solid var(--accent-amber);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(214, 158, 46, 0.15);
+    }
+
+    .inbox-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent-amber);
+    }
+
+    .inbox-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--accent-amber);
+      font-weight: 800;
+    }
+
+    .inbox-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+    }
+
+    .inbox-text {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin: 0 0 24px 0;
+    }
+
+    .btn {
+      background: var(--text-main);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn:hover {
+      background: #1a202c;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+    }
+
+    .btn-primary:hover {
+      background: #234e52;
+    }
+
+    /* Tab Content Strategy */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Ledger & Org Chart specific */
+    .feed-item {
+      padding: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+
+    .feed-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .feed-content {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .mail-focus-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .mail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mail-row {
+      position: relative;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      padding: 14px 16px 14px 20px;
+      transition: all 0.2s ease;
+    }
+
+    .mail-row:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .mail-state-bar {
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .mail-state-bar.new {
+      background: var(--accent-teal);
+    }
+
+    .mail-state-bar.waiting {
+      background: var(--accent-amber);
+    }
+
+    .mail-state-bar.read {
+      background: transparent;
+    }
+
+    .mail-topline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .mail-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .mail-preview {
+      font-size: 13px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 8px;
+    }
+
+    .mail-subline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill.new {
+      background: var(--accent-amber-light);
+      color: var(--accent-amber);
+    }
+
+    .pill.waiting {
+      background: var(--accent-rose-light);
+      color: var(--accent-rose);
+    }
+
+    .pill.read {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--text-main);
+    }
+
+    .pill.hold {
+      background: rgba(44, 122, 123, 0.12);
+      color: var(--accent-teal);
+    }
+
+    .pill.business {
+      background: var(--accent-teal-light);
+      color: var(--accent-teal);
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .business-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100%;
+    }
+
+    .business-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .business-focus {
+      background: rgba(214, 158, 46, 0.1);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .business-meta {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .business-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .business-link {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.03);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .business-link strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-teal);
+      font-size: 13px;
+    }
+
+    .source-note {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .directory-details {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .directory-details summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      list-style: none;
+    }
+
+    .directory-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .directory-tree {
+      margin: 10px 0 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: var(--text-sub);
+    }
+
+    .section-note {
+      color: var(--text-sub);
+      margin: -8px 0 20px 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1100px) {
+
+      .grid-3,
+      .grid-2,
+      .mail-focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .main-content {
+        padding: 24px;
+      }
+    }
+
+    .diagram-container {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      font-family: monospace;
+      white-space: pre;
+      overflow-x: auto;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🏛️</div>
+      <div class="brand-text">AI組織<br>本部ポータル</div>
+    </div>
+
+    <nav class="nav-menu">
+      <a class="nav-item active" onclick="switchTab('inbox', event)">
+        <span class="nav-icon">📥</span>
+        <span>受信ボックス</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('home', event)">
+        <span class="nav-icon">📊</span>
+        <span>全体近況</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('business', event)">
+        <span class="nav-icon">🏢</span>
+        <span>事業ページ</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('org', event)">
+        <span class="nav-icon">👥</span>
+        <span>組織図 (体制確認)</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('ledger', event)">
+        <span class="nav-icon">📓</span>
+        <span>記録台帳 (履歴)</span>
+      </a>
+    </nav>
+
+    <div class="user-profile">
+      <div class="avatar">DD</div>
+      <div class="user-info">
+        <span class="user-name">人間責任者 (DD)</span>
+        <span class="user-role">最高決定権者</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Tab 1: Home -->
+    <div id="tab-home" class="tab-content">
+      <div class="header-bar">
+        <div>
+          <h1 class="page-title">全体近況</h1>
+          <p style="color: var(--text-sub); margin-top: 8px;" id="org-note">読み込み中...</p>
+        </div>
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          AI組織稼働中
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">⭐ 全体の進み具合</h2>
+          <button class="btn btn-primary" onclick="loadPortal()"
+            style="padding: 8px 16px; font-size: 12px;">最新にする</button>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span id="overall-meter-label">プロジェクト達成率</span>
+            <span id="overall-meter-val">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="overall-meter-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" id="summary-cards">
+        <!-- Rendered by JS -->
+      </div>
+
+      <h2 class="panel-title" style="margin-bottom: 8px;">🏢 3つの事業</h2>
+      <p class="section-note">本番の場所と、仕事を見る入口をここにまとめます。</p>
+      <div class="grid-3" id="business-overview-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <h2 class="panel-title" style="margin-bottom: 16px;">🤖 AIメンバーの近況</h2>
+      <div class="grid-3" id="ai-activity-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Tab 2: Inbox -->
+    <div id="tab-inbox" class="tab-content active">
+      <div class="header-bar">
+        <div>
+          <h1 class="page-title">受信ボックス</h1>
+          <p class="section-note" style="margin: 8px 0 0 0;">会社のメールを確認する感覚で、AIから届いた相談や報告をここで見ます。</p>
+        </div>
+      </div>
+
+      <div class="mail-focus-grid">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">📥 新着メッセージ</h2>
+          </div>
+          <div class="mail-list" id="mail-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div>
+          <div class="glass-panel" style="margin-bottom: 24px;">
+            <div class="panel-header">
+              <h2 class="panel-title">🔥 受信ボックスの状況</h2>
+            </div>
+            <div class="grid-2" id="mailbox-stat-grid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="glass-panel" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <h2 class="panel-title">⚠️ 判断が必要なこと</h2>
+            </div>
+            <div id="alert-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Business -->
+    <div id="tab-business" class="tab-content">
+      <div class="header-bar">
+        <div>
+          <h1 class="page-title">事業ページ</h1>
+          <p class="section-note" style="margin: 8px 0 0 0;">テンプレートではなく、本番の事業ディレクトリへ入るための入口です。</p>
+        </div>
+      </div>
+
+      <div class="grid-3" id="business-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Tab 4: Org Chart -->
+    <div id="tab-org" class="tab-content">
+      <div class="header-bar">
+        <h1 class="page-title">役割配置と組織図</h1>
+      </div>
+
+      <div class="glass-panel">
+        <h2 class="panel-title">現在の体制図</h2>
+        <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 24px;" id="org-chart-meta">読み込み中...</p>
+        <div class="diagram-container" id="org-diagram">
+          Loading diagram...
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Ledger -->
+    <div id="tab-ledger" class="tab-content">
+      <div class="header-bar">
+        <h1 class="page-title">記録台帳</h1>
+      </div>
+
+      <div class="glass-panel" style="padding: 0; overflow: hidden;">
+        <div style="padding: 24px; border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(255,255,255,0.4);">
+          <h2 class="panel-title">⌚ 最新のやり取りタイムライン</h2>
+        </div>
+        <div id="ledger-feed">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Tab Switching Logic
+    function switchTab(tabId, evt) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      if (evt) evt.currentTarget.classList.add('active');
+
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    function roleIcon(role) {
+      if (role === '受付') return '👔';
+      if (role === '調整役') return '📋';
+      if (role === '記録整理') return '📚';
+      return '💻';
+    }
+
+    function messageStatusClass(statusLabel = '') {
+      if (statusLabel.includes('新着')) return 'new';
+      if (statusLabel.includes('返信') || statusLabel.includes('判断')) return 'waiting';
+      if (statusLabel.includes('既読')) return 'read';
+      if (statusLabel.includes('保留')) return 'hold';
+      return 'read';
+    }
+
+    async function fetchPortalData() {
+      const runtimeResponse = await fetch('../../99_runtime/portal_runtime.json?ts=' + Date.now());
+      if (runtimeResponse.ok) {
+        return runtimeResponse.json();
+      }
+
+      const templateResponse = await fetch('../../30_見本データ/portal_data.json?ts=' + Date.now());
+      return templateResponse.json();
+    }
+
+    // Load Data
+    async function loadPortal() {
+      try {
+        const data = await fetchPortalData();
+
+        // Header Info
+        document.getElementById('org-note').textContent = data.organization.note + ` (最終更新: ${data.organization.last_updated})`;
+
+        // Overall Meter
+        const meterVal = data.summary.overall_meter;
+        document.getElementById('overall-meter-val').textContent = `${meterVal}%`;
+        document.getElementById('overall-meter-bar').style.width = `${meterVal}%`;
+
+        // Home: Summary cards
+        document.getElementById('summary-cards').innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">動いているAI</div>
+            <div class="stat-value">${data.summary.active_ai_count}</div>
+            <div class="stat-note">今、実際に仕事を進めているAIの数です。</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">人間の判断待ち</div>
+            <div class="stat-value">${data.summary.waiting_human_decisions}</div>
+            <div class="stat-note">DD が確認したあとに前へ進む項目です。</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">注意や確認</div>
+            <div class="stat-value">${data.summary.active_alerts}</div>
+            <div class="stat-note">止まる前に見ておきたい情報です。</div>
+          </div>
+        `;
+
+        // Home: Business overview
+        const businessOverviewGrid = document.getElementById('business-overview-grid');
+        businessOverviewGrid.innerHTML = (data.businesses || []).map(business => `
+          <div class="business-card">
+            <div>
+              <h3 class="business-name">${business.name}</h3>
+              <div class="business-meta">${business.summary}</div>
+            </div>
+            <div class="pill-row">
+              <span class="pill business">${business.status_label}</span>
+              <span class="pill ${business.unread_count > 0 ? 'new' : 'read'}">受信 ${business.unread_count} 件</span>
+            </div>
+            <div class="business-focus">${business.today_focus || '📌 本日の特記事項なし'}</div>
+            <div class="source-note">${business.source_note || '最新の正本ファイルから同期しています。'}</div>
+            <div class="business-links">
+              <a class="business-link" href="${business.production_href}" target="_blank" rel="noreferrer">
+                <strong>📂 本番フォルダを開く</strong>
+                ${business.production_path}
+              </a>
+              <a class="business-link" href="${business.matrix_href}" target="_blank" rel="noreferrer">
+                <strong>🗺️ マトリックスを見る</strong>
+                ${business.matrix_path}
+              </a>
+            </div>
+          </div>
+        `).join('');
+
+        // Home: AI Activities
+        const aiGrid = document.getElementById('ai-activity-grid');
+        aiGrid.innerHTML = data.members.map(ai => `
+          <div class="activity-card">
+            <div class="ai-avatar">${roleIcon(ai.role)}</div>
+            <div class="activity-details">
+              <h4>${ai.display_name}</h4>
+              <span class="activity-role">${ai.role}</span>
+              <p class="activity-text">${ai.current_work}</p>
+            </div>
+          </div>
+        `).join('');
+
+        // Inbox: message list
+        const mailList = document.getElementById('mail-list');
+        mailList.innerHTML = (data.messages || []).map(message => `
+          <div class="mail-row">
+            <div class="mail-state-bar ${messageStatusClass(message.status_label || '')}"></div>
+            <div class="mail-topline">
+              <span class="pill business">${message.business || '全体'}</span>
+              <span>${message.from}</span>
+              <span style="margin-left:auto">${message.time}</span>
+            </div>
+            <div class="mail-title">${message.subject}</div>
+            <div class="mail-preview">${message.body.substring(0, 50)}${message.body.length > 50 ? '...' : ''}</div>
+            <div class="mail-subline">
+              <div class="pill-row">
+                <span class="pill ${message.needs_reply ? 'waiting' : 'read'}">${message.needs_reply ? 'DDの返答待ち' : '報告のみ'}</span>
+                <span class="pill ${message.priority === '高' ? 'new' : 'read'}">優先 ${message.priority || '中'}</span>
+              </div>
+              <a class="business-link" href="${message.source_href || '#'}" target="_blank" rel="noreferrer"
+                style="margin-left:auto; padding: 8px 12px; font-size: 11px; width: auto;">
+                <strong>関連ファイルを開く</strong>
+                ${message.link_hint || message.source_path || '詳細を開く'}
+              </a>
+            </div>
+          </div>
+        `).join('');
+
+        // Inbox: stats
+        document.getElementById('mailbox-stat-grid').innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">新着</div>
+            <div class="stat-value">${data.mailbox_summary.new_packets}</div>
+            <div class="stat-note">今すぐ目を通したい連携です。</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">返答待ち</div>
+            <div class="stat-value">${data.mailbox_summary.waiting_reply}</div>
+            <div class="stat-note">返答すると前へ進む項目です。</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">対応中</div>
+            <div class="stat-value">${data.mailbox_summary.working}</div>
+            <div class="stat-note">AIがすでに着手している仕事です。</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">今日閉じた件</div>
+            <div class="stat-value">${data.mailbox_summary.closed_today}</div>
+            <div class="stat-note">${data.mailbox_summary.note}</div>
+          </div>
+        `;
+
+        // Inbox: alerts
+        const alertList = document.getElementById('alert-list');
+        alertList.innerHTML = (data.alerts || []).map(alert => `
+          <div class="inbox-card" style="margin-bottom: 16px;">
+            <div class="inbox-header"><span>⚠️ ${alert.level}</span></div>
+            <h3 class="inbox-title">${alert.title}</h3>
+            <p class="inbox-text">${alert.detail}</p>
+            <a class="business-link" href="${alert.source_href || '#'}" target="_blank" rel="noreferrer">
+              <strong>関連ファイルを開く</strong>
+              ${alert.source_path || '原因になっている正本ファイル'}
+            </a>
+          </div>
+        `).join('') || `<p style="color: var(--text-sub);">今は大きな注意事項はありません。</p>`;
+
+        // Business tab
+        const businessGrid = document.getElementById('business-grid');
+        businessGrid.innerHTML = (data.businesses || []).map(business => `
+          <div class="business-card">
+            <div>
+              <h3 class="business-name">${business.name}</h3>
+              <div class="business-meta">${business.summary}</div>
+            </div>
+            <div class="pill-row">
+              <span class="pill business">${business.status_label}</span>
+              <span class="pill ${business.unread_count > 0 ? 'new' : 'read'}">受信 ${business.unread_count} 件</span>
+              <span class="pill ${business.matrix_status === '接続済み' ? 'read' : 'hold'}">${business.matrix_status}</span>
+            </div>
+            <div class="business-focus">${business.today_focus || '📌 本日の特記事項なし'}</div>
+            <div class="source-note">${business.source_note || '最新の正本ファイルから同期しています。'}</div>
+            <div class="business-links">
+              <a class="business-link" href="${business.production_href}" target="_blank" rel="noreferrer">
+                <strong>📂 本番フォルダを開く</strong>
+                ${business.production_path}
+              </a>
+              <a class="business-link" href="${business.matrix_href}" target="_blank" rel="noreferrer">
+                <strong>🗺️ マトリックスを見る</strong>
+                ${business.matrix_path}
+              </a>
+              <a class="business-link" href="${business.log_href}" target="_blank" rel="noreferrer">
+                <strong>📓 関連記録を見る</strong>
+                ${business.log_path}
+              </a>
+            </div>
+            <details class="directory-details">
+              <summary>ディレクトリ構成を見る</summary>
+              <pre class="directory-tree">${business.directory_tree || 'まだ構成を取得できていません。'}</pre>
+            </details>
+          </div>
+        `).join('');
+
+        // Org Chart
+        document.getElementById('org-chart-meta').textContent = `更新時刻: ${data.org_chart.updated_at} / 原本: ${data.org_chart.file_path}`;
+        document.getElementById('org-diagram').textContent = data.org_chart.diagram;
+
+        // Ledger Feed
+        const ledgerFeed = document.getElementById('ledger-feed');
+        ledgerFeed.innerHTML = data.communication_feed.map(feed => `
+          <div class="feed-item">
+            <div class="feed-meta">${feed.time} | ${feed.flow} | ${feed.status_label}</div>
+            <div class="feed-content"><span style="color: var(--accent-teal); font-weight:700;">${feed.from}</span> が <span style="color: var(--accent-amber); font-weight:700;">${feed.to}</span> へ通信: 「${feed.topic}」</div>
+            <div style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">${feed.note}</div>
+            <div style="margin-top: 10px;">
+              <a class="business-link" href="${feed.source_href || '#'}" target="_blank" rel="noreferrer" style="display:inline-block; width:auto;">
+                <strong>元の記録を開く</strong>
+                ${feed.source_path || '関連ファイル'}
+              </a>
+            </div>
+          </div>
+        `).join('');
+
+      } catch (e) {
+        console.error("Failed to load portal data", e);
+      }
+    }
+
+    loadPortal();
+    setInterval(loadPortal, 30000);
+  </script>
+</body>
+
+</html>

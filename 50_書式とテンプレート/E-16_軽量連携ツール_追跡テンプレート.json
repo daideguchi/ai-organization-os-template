@@ -1,0 +1,38 @@
+{
+  "organization_id": "ORG-EXAMPLE-001",
+  "updated_at": "2026-03-10T22:30:00+09:00",
+  "summary": {
+    "new_packets": 2,
+    "waiting_reply": 1,
+    "working": 2,
+    "closed_today": 3
+  },
+  "timeline": [
+    {
+      "packet_id": "PKT-20260310-0001",
+      "thread_id": "THR-HQ-001",
+      "flow": "本部 → 事業",
+      "from": "このMac本部 / Boss",
+      "to": "サウナヨーガン案件 / 調整役",
+      "topic": "今日の優先順位の確認",
+      "status": "received",
+      "created_at": "2026-03-10T22:10:00+09:00",
+      "updated_at": "2026-03-10T22:12:00+09:00",
+      "return_path": "00_本部連携/inbox",
+      "note": "確認後に meter を返す"
+    },
+    {
+      "packet_id": "PKT-20260310-0002",
+      "thread_id": "THR-SAUNA-003",
+      "flow": "担当 → 担当",
+      "from": "企画係",
+      "to": "検証係",
+      "topic": "仮説Aの比較確認",
+      "status": "working",
+      "created_at": "2026-03-10T22:14:00+09:00",
+      "updated_at": "2026-03-10T22:22:00+09:00",
+      "return_path": "01_担当連携/handoff",
+      "note": "次は比較結果を返す"
+    }
+  ]
+}

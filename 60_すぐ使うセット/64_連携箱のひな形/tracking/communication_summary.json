@@ -1,0 +1,29 @@
+{
+  "updated_at": "2026-03-10T22:30:00+09:00",
+  "summary": {
+    "new_packets": 2,
+    "waiting_reply": 1,
+    "working": 2,
+    "closed_today": 3
+  },
+  "latest_timeline": [
+    {
+      "packet_id": "PKT-20260310-0001",
+      "flow": "本部 → 事業",
+      "from": "このMac本部 / Boss",
+      "to": "サウナヨーガン案件 / 調整役",
+      "status": "received",
+      "time": "2026-03-10 22:12 JST",
+      "topic": "今日の優先順位の確認"
+    },
+    {
+      "packet_id": "PKT-20260310-0002",
+      "flow": "担当 → 担当",
+      "from": "企画係",
+      "to": "検証係",
+      "status": "working",
+      "time": "2026-03-10 22:22 JST",
+      "topic": "仮説Aの比較確認"
+    }
+  ]
+}

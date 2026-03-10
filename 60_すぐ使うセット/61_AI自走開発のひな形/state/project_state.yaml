@@ -1,0 +1,17 @@
+project_id: sample-project-001
+project_name: サンプル案件
+owner_human: human_owner
+orchestrator: orchestrator
+repo_path: /absolute/path/to/repo
+default_branch: main
+project_state: intake
+project_progress_pct: 0
+current_milestone_progress_pct: 0
+schedule_status: on_track
+current_milestone: M0
+current_summary: 依頼を受け取った状態
+next_action: 要件整理を開始する
+next_role: planner
+blocked: false
+escalated: false
+last_updated: 2026-03-09T00:00:00+09:00

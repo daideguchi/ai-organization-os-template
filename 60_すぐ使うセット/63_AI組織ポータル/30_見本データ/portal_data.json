@@ -1,0 +1,322 @@
+{
+  "organization": {
+    "name": "このMac本部",
+    "organization_id": "ORG-MAC-HQ",
+    "status": "試験運用中",
+    "last_updated": "2026-03-10 21:00 JST",
+    "note": "ここは、このMac上で動くAI組織の見える入口です。"
+  },
+  "context": {
+    "terminal_name": "Aさん常駐端末",
+    "organization_scope": "このMac本部",
+    "organization_id": "ORG-MAC-HQ",
+    "agents_file": "/Users/dd/000_AI組織/AGENTS.md",
+    "entry_command": "/Users/dd/000_AI組織/AI組織ポータルを開く.command",
+    "first_file": "/Users/dd/000_AI組織/00_最初にAIへ渡す.md",
+    "log_root": "/Users/dd/000_AI組織/90_記録と根拠/Z-20_AI稼働ログ",
+    "resident_use": "常駐で人が全体状況を見るための入口",
+    "note": "この端末では、起動したAIが同じ共通認識から始めます。"
+  },
+  "reception": {
+    "display_name": "🤖 Boss (マイク)",
+    "employee_id": "AI-EMP-0001",
+    "role": "受付",
+    "affiliation": "このMac本部",
+    "internal_id": "01_secretary",
+    "mode": "やさしい日本語",
+    "current_work": "最初の聞き取りと初回提案"
+  },
+  "summary": {
+    "overall_meter": 54,
+    "active_ai_count": 4,
+    "waiting_human_decisions": 2,
+    "active_alerts": 1
+  },
+  "control_mode": {
+    "current": "標準",
+    "label": "Boss Codex を入口にし、必要な役だけ増やす",
+    "changed_by": "人間責任者",
+    "changed_at": "2026-03-10 21:00 JST",
+    "note": "迷ったらこのモードを使います。限定自動は定型作業だけに使います。"
+  },
+  "package_layers": [
+    {
+      "title": "母艦",
+      "note": "この repo です。ルールやポータルを育てる場所です。"
+    },
+    {
+      "title": "持ち出しパッケージ",
+      "note": "導入したいディレクトリへ 000_AI組織 を丸ごと置いて使います。"
+    },
+    {
+      "title": "スターターキット",
+      "note": "案件の中へ一部だけ入れたい時に使う、実用品の部品です。"
+    }
+  ],
+  "runner_modes": [
+    {
+      "title": "標準",
+      "name": "Boss Codex",
+      "note": "最初はこれです。聞き取りをして、必要な役だけ増やします。"
+    },
+    {
+      "title": "補助",
+      "name": "役ごとの Codex",
+      "note": "企画、検証、記録などを分けたい時だけ増やします。"
+    },
+    {
+      "title": "常駐",
+      "name": "Codex exec / Gemini CLI / QNT / O-Polling",
+      "note": "定期監視、同期、meter更新などの定型作業に向いています。"
+    }
+  ],
+  "meters": [
+    {
+      "label": "受付整備",
+      "value": 88
+    },
+    {
+      "label": "記録整備",
+      "value": 72
+    },
+    {
+      "label": "サウナヨーガン導入",
+      "value": 64
+    },
+    {
+      "label": "全体運用の見える化",
+      "value": 41
+    }
+  ],
+  "businesses": [
+    {
+      "name": "サウナヨーガン事業",
+      "summary": "福岡の新施設展開プロジェクト",
+      "status_label": "🟢 順調",
+      "unread_count": 1,
+      "matrix_status": "接続済み",
+      "production_href": "#",
+      "production_path": "/sauna-front",
+      "matrix_href": "#",
+      "matrix_path": "/_docs/sauna_matrix.md",
+      "log_href": "#",
+      "log_path": "/_logs",
+      "today_focus": "🔥 予約APIの仕様モックについてDD様の確認待ち"
+    },
+    {
+      "name": "FX事業 (Codex5)",
+      "summary": "自動売買・EA販売システム",
+      "status_label": "🟢 順調",
+      "unread_count": 0,
+      "matrix_status": "接続済み",
+      "production_href": "#",
+      "production_path": "/codex5-hub",
+      "matrix_href": "#",
+      "matrix_path": "/_docs/codex_matrix.md",
+      "log_href": "#",
+      "log_path": "/_logs",
+      "today_focus": "✅ 今日の必須タスクは完了しています。"
+    },
+    {
+      "name": "YouTube事業",
+      "summary": "チャンネル運営と動画制作フロー",
+      "status_label": "🟡 確認",
+      "unread_count": 1,
+      "matrix_status": "構築中",
+      "production_href": "#",
+      "production_path": "/yt-studio",
+      "matrix_href": "#",
+      "matrix_path": "/_docs/yt_matrix.md",
+      "log_href": "#",
+      "log_path": "/_logs",
+      "today_focus": "📌 次回台本のドラフトが上がりました。"
+    }
+  ],
+  "members": [
+    {
+      "display_name": "🤖 Boss (マイク)",
+      "employee_id": "AI-EMP-0001",
+      "role": "受付",
+      "affiliation": "このMac本部",
+      "status": "稼働中",
+      "current_work": "新しい相談の聞き取り",
+      "meter": 82
+    },
+    {
+      "display_name": "📋 進行担当 (リン)",
+      "employee_id": "AI-EMP-0002",
+      "role": "調整役",
+      "affiliation": "サウナ事業",
+      "status": "稼働中",
+      "current_work": "進捗整理と次タスクの確認",
+      "meter": 61
+    },
+    {
+      "display_name": "📚 記録担当 (ソラ)",
+      "employee_id": "AI-EMP-0003",
+      "role": "記録整理",
+      "affiliation": "このMac本部",
+      "status": "稼働中",
+      "current_work": "記録の仕分けと正本更新",
+      "meter": 74
+    },
+    {
+      "display_name": "💻 実務担当 (カイ)",
+      "employee_id": "AI-EMP-0004",
+      "role": "実務",
+      "affiliation": "サウナ事業",
+      "status": "判断待ち",
+      "current_work": "次の実装に入る前の確認待ち",
+      "meter": 49
+    }
+  ],
+  "org_chart": {
+    "file_path": "/Users/dd/000_AI組織/system/records/現在の役割配置と組織図.md",
+    "updated_at": "2026-03-10 23:10 JST",
+    "diagram": "DD\n└─ このMac本部\n   ├─ 🤖 Boss (マイク) / 受付\n   ├─ 📚 記録担当 (ソラ) / 記録整理\n   └─ サウナヨーガン案件\n      ├─ 📋 進行担当 (リン) / 調整役\n      └─ 💻 実務担当 (カイ) / 実務"
+  },
+  "messages": [
+    {
+      "business": "サウナ事業",
+      "from": "📋 進行担当 (リン)",
+      "to": "人間責任者",
+      "subject": "予約サーバーの決済APIの挙動について",
+      "time": "10:30",
+      "body": "予約確認フローについて、A案（即時決済）とB案（仮押さえ）のどちらで進めるべきでしょうか？実装モックの準備は整っています。",
+      "status_label": "DDの返答待ち",
+      "needs_reply": true,
+      "priority": "高",
+      "is_new": true,
+      "link_hint": "🗺️ 計画マトリックスで該当箇所の検討メモを開く"
+    },
+    {
+      "business": "本部",
+      "from": "📚 記録担当 (ソラ)",
+      "to": "人間責任者",
+      "subject": "本日のログの台帳格納が完了しました",
+      "time": "09:15",
+      "body": "昨日の議事と作業ログを抽出し、3件の完了タスクをDBへ格納しました。",
+      "status_label": "報告のみ",
+      "needs_reply": false,
+      "priority": "低",
+      "is_new": true,
+      "link_hint": "📓 最新の記録ノートを読む"
+    },
+    {
+      "business": "YouTube事業",
+      "from": "🤖 企画担当 (マイク)",
+      "to": "人間責任者",
+      "subject": "次回の台本ドラフト作成完了",
+      "time": "昨日",
+      "body": "「AI組織の導入」に関する10分動画の台本ドラフトを作成しました。ご確認をお願いします。",
+      "status_label": "既読",
+      "needs_reply": false,
+      "priority": "中",
+      "is_new": false,
+      "link_hint": "詳細を見る"
+    }
+  ],
+  "alerts": [
+    {
+      "level": "注意",
+      "title": "サウナ事業の進行が1件ブロックされています",
+      "detail": "DD様の確認が終わるまで、決済APIの実装タスクが止まっています。"
+    }
+  ],
+  "mailbox_summary": {
+    "new_packets": 2,
+    "waiting_reply": 1,
+    "working": 2,
+    "closed_today": 3,
+    "note": "本部と事業と担当のやり取りを、軽い連携箱で追っています。"
+  },
+  "communication_feed": [
+    {
+      "packet_id": "PKT-20260310-0001",
+      "flow": "本部 → 事業",
+      "from": "このMac本部 / Boss",
+      "to": "サウナヨーガン案件 / 調整役",
+      "topic": "今日の優先順位の確認",
+      "time": "2026-03-10 22:12 JST",
+      "status_label": "受け取り済み",
+      "note": "確認後に meter を返す予定です。"
+    },
+    {
+      "packet_id": "PKT-20260310-0002",
+      "flow": "担当 → 担当",
+      "from": "企画係",
+      "to": "検証係",
+      "topic": "仮説Aの比較確認",
+      "time": "2026-03-10 22:22 JST",
+      "status_label": "対応中",
+      "note": "比較が終わったら handoff を返します。"
+    },
+    {
+      "packet_id": "PKT-20260310-0003",
+      "flow": "事業 → 本部",
+      "from": "サウナヨーガン案件 / 調整役",
+      "to": "このMac本部 / DD",
+      "topic": "判断待ち1件の報告",
+      "time": "2026-03-10 22:28 JST",
+      "status_label": "返答待ち",
+      "note": "優先順位の確認が返るまで保留です。"
+    }
+  ],
+  "role_launchers": [
+    {
+      "role_name": "Boss",
+      "directory": "/Users/dd/000_AI組織",
+      "first_read": "AGENTS.md",
+      "prompt_file": "62_受付とボスのひな形/ボスに与えるプロンプト/01_ボス.md",
+      "note": "最初の相談を受けて、必要な役を決めます。"
+    },
+    {
+      "role_name": "企画係",
+      "directory": "各事業ディレクトリ",
+      "first_read": "その場所の AGENTS.md と最新記録",
+      "prompt_file": "62_受付とボスのひな形/ボスに与えるプロンプト/02_企画係.md",
+      "note": "何を進めるか、どの順で進めるかを整理します。"
+    },
+    {
+      "role_name": "検証係",
+      "directory": "各事業ディレクトリ",
+      "first_read": "その場所の AGENTS.md と関連台帳",
+      "prompt_file": "62_受付とボスのひな形/ボスに与えるプロンプト/03_検証係.md",
+      "note": "仮説の確認や比較を進めます。"
+    },
+    {
+      "role_name": "財務係",
+      "directory": "各事業ディレクトリ",
+      "first_read": "その場所の AGENTS.md と予算系台帳",
+      "prompt_file": "62_受付とボスのひな形/ボスに与えるプロンプト/04_財務係.md",
+      "note": "費用感や優先順位の材料を整理します。"
+    }
+  ],
+  "communication_lines": [
+    {
+      "line_name": "本部 → 事業",
+      "from": "このMac本部",
+      "to": "各事業Boss",
+      "packet_template": "E-14_本部報告_連携パケットテンプレート.md",
+      "return_path": "00_本部連携/outbox と inbox",
+      "note": "方針、承認、停止判断をやり取りします。"
+    },
+    {
+      "line_name": "事業 → 担当",
+      "from": "事業Boss",
+      "to": "企画・検証・実行・記録",
+      "packet_template": "E-14_本部報告_連携パケットテンプレート.md",
+      "return_path": "01_担当連携/outbox と inbox",
+      "note": "今日やること、handoff、blocked を返します。"
+    }
+  ],
+  "next_actions": [
+    "サウナヨーガンの導入先ディレクトリへ 000_AI組織 を置く",
+    "AI組織ポータルを開く.command から最初の聞き取りを始める",
+    "サウナヨーガン案件の優先順位を人間が確認する",
+    "役割配置が決まったら Z-21 の組織図を更新する",
+    "ポータル表示と組織図ファイルの内容をそろえる",
+    "役割の入口と返答先を実データに合わせて更新する",
+    "次に Gmail や Notion の接続方針を決める"
+  ]
+}

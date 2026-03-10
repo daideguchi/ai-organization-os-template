@@ -1,0 +1,350 @@
+project:
+  id: sample-project-001
+  name: サンプル案件
+  mode: autonomous
+  repo_path: /absolute/path/to/repo
+  default_branch: main
+  project_state: intake
+  project_progress_pct: 0
+  current_milestone_progress_pct: 0
+  schedule_status: on_track
+  owner_human: human_owner
+  orchestrator_role: orchestrator
+
+project_states:
+  - intake
+  - planning
+  - design
+  - build
+  - review
+  - qa
+  - release
+  - operate
+  - closed
+  - blocked
+  - escalated
+  - rollback
+
+ticket_states:
+  - draft
+  - ready
+  - in_progress
+  - self_check
+  - review
+  - qa
+  - merge_ready
+  - done
+  - blocked
+  - retry
+  - escalated
+  - cancelled
+
+milestones:
+  - id: M0
+    name: intake_ready
+    weight_pct: 5
+    progress_pct: 0
+    exit_conditions:
+      - request_is_readable
+      - owner_is_known
+      - target_repo_is_known
+    next_state: planning
+  - id: M1
+    name: requirements_ready
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - must_have_features_defined
+      - out_of_scope_defined
+      - open_questions_listed
+    next_state: design
+  - id: M2
+    name: design_ready
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - change_targets_defined
+      - test_points_defined
+      - api_and_data_rules_defined
+    next_state: build
+  - id: M3
+    name: build_ready
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - tasks_decomposed
+      - dependencies_visible
+      - execution_order_defined
+    next_state: build
+  - id: M4
+    name: core_implementation_ready
+    weight_pct: 30
+    progress_pct: 0
+    exit_conditions:
+      - main_use_case_works
+      - critical_tests_pass
+    next_state: review
+  - id: M5
+    name: release_candidate_ready
+    weight_pct: 15
+    progress_pct: 0
+    exit_conditions:
+      - review_passed
+      - qa_has_no_critical_issue
+      - release_note_exists
+    next_state: release
+  - id: M6
+    name: production_ready
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - deploy_or_delivery_done
+      - rollback_plan_checked
+      - ledger_updated
+    next_state: operate
+  - id: M7
+    name: learning_captured
+    weight_pct: 10
+    progress_pct: 0
+    exit_conditions:
+      - lessons_written
+      - reusable_improvements_written
+    next_state: closed
+
+roles:
+  - id: orchestrator
+    purpose: 全体の交通整理
+    inputs:
+      - project_state
+      - milestones
+      - tickets
+      - blockers
+    outputs:
+      - next_ticket
+      - next_role
+      - escalation_decision
+    can_write_paths:
+      - state/
+      - tickets/
+      - ledger/
+    can_execute_tools:
+      - read_repo
+      - update_state
+      - create_handoff
+  - id: planner
+    purpose: 要件整理とタスク分解
+    inputs:
+      - request
+      - background
+      - constraints
+    outputs:
+      - requirements
+      - task_breakdown
+      - open_questions
+    can_write_paths:
+      - docs/
+      - tickets/
+      - ledger/
+  - id: designer
+    purpose: 仕様と設計を作る
+    inputs:
+      - requirements
+      - codebase_context
+    outputs:
+      - design_notes
+      - change_targets
+      - test_plan
+    can_write_paths:
+      - docs/
+      - ledger/
+  - id: implementer
+    purpose: コードとテストを書く
+    inputs:
+      - task_packet
+      - target_files
+      - success_criteria
+    outputs:
+      - patch
+      - test_results
+      - implementation_notes
+    can_write_paths:
+      - repo/
+      - ledger/
+    can_execute_tools:
+      - edit_repo
+      - run_tests
+      - git_diff
+  - id: reviewer
+    purpose: 差分レビュー
+    inputs:
+      - patch
+      - design_notes
+      - test_results
+    outputs:
+      - findings
+      - approve_or_reject
+    can_write_paths:
+      - ledger/
+  - id: qa
+    purpose: 動作確認
+    inputs:
+      - branch
+      - acceptance_checks
+    outputs:
+      - qa_result
+      - bug_list
+    can_write_paths:
+      - ledger/
+  - id: recorder
+    purpose: 記録更新
+    inputs:
+      - state_changes
+      - decisions
+      - progress
+    outputs:
+      - ledger_update
+      - board_update
+      - progress_report
+    can_write_paths:
+      - ledger/
+      - reports/
+
+reporting:
+  schedule_statuses:
+    - on_track
+    - caution
+    - delayed
+    - blocked
+  state_progress_defaults:
+    draft: 0
+    ready: 10
+    in_progress: 40
+    self_check: 60
+    review: 75
+    qa: 85
+    merge_ready: 95
+    done: 100
+
+concurrency_control:
+  mode: multi_reader_single_writer
+  repo_write_lock_required: true
+  schema_lock_required_for:
+    - database_schema
+    - api_contract
+    - shared_types
+  freshness_gate:
+    check_before_write:
+      - master_register
+      - project_state
+      - milestone_state
+      - decisions
+    check_before_merge:
+      - latest_base
+      - affected_tests
+      - schema_compatibility
+
+automation:
+  triggers:
+    - on: project_created
+      do:
+        - create_project_state
+        - create_initial_milestones
+        - move_project_to_planning
+    - on: milestone_M1_completed
+      do:
+        - create_design_tasks
+        - move_project_to_design
+    - on: milestone_M2_completed
+      do:
+        - create_build_tasks
+        - move_project_to_build
+    - on: implementer_success
+      do:
+        - create_review_task
+    - on: reviewer_approved
+      do:
+        - create_qa_task
+    - on: qa_passed
+      do:
+        - create_release_task
+    - on: test_failed
+      do:
+        - increment_retry_count
+        - move_ticket_to_retry
+    - on: retry_limit_reached
+      do:
+        - move_ticket_to_escalated
+        - notify_human_owner
+    - on: deploy_succeeded
+      do:
+        - move_project_to_operate
+        - create_learning_task
+
+retry_policy:
+  max_retry_per_ticket: 2
+  max_review_cycles: 2
+  max_qa_cycles: 2
+
+approval_gates:
+  - id: budget_change
+    requires_human: true
+  - id: legal_or_contract_decision
+    requires_human: true
+  - id: production_destructive_change
+    requires_human: true
+  - id: customer_facing_final_message
+    requires_human: true
+  - id: normal_code_change
+    requires_human: false
+  - id: test_execution
+    requires_human: false
+  - id: documentation_update
+    requires_human: false
+
+ticket_template:
+  id: T-001
+  title: サンプルタスク
+  milestone_id: M3
+  role: implementer
+  state: ready
+  objective: やること
+  background: 背景
+  input_files: []
+  allowed_paths: []
+  allowed_tools: []
+  success_criteria: []
+  test_commands: []
+  dependencies: []
+  retry_count: 0
+  escalation_rule: 2_failures_then_human
+
+handoff_template:
+  project_id: sample-project-001
+  milestone_id: M3
+  ticket_id: T-001
+  from_role: orchestrator
+  to_role: implementer
+  summary: 実装依頼の要約
+  objective: このタスクの目的
+  constraints: []
+  success_criteria: []
+  required_outputs:
+    - summary
+    - changed_files
+    - test_results
+    - blockers
+
+observability:
+  metrics:
+    - project_lead_time
+    - ticket_cycle_time
+    - retry_rate
+    - blocker_age
+    - human_escalation_rate
+    - cost_per_ticket
+    - test_failure_rate
+  logs:
+    - tool_usage
+    - state_transitions
+    - ticket_assignments
+    - escalation_events

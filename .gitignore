@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+.個人フォルダ
+__pycache__/
+/90_記録と根拠/Z-20_AI稼働ログ/
+/90_記録と根拠/Z-21_現在の役割配置と組織図.md
+/90_記録と根拠/Z-98_作業記録.md
+
+/95_事例紹介/
+/60_すぐ使うセット/63_AI組織ポータル/99_runtime/portal_runtime.json
+/60_すぐ使うセット/63_AI組織ポータル/99_runtime/portal_runtime.sqlite3
+/60_すぐ使うセット/63_AI組織ポータル/99_runtime/portal_runtime_config.json
+/60_すぐ使うセット/63_AI組織ポータル/99_runtime/.portal_server.pid

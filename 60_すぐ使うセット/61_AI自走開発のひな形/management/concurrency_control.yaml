@@ -1,0 +1,37 @@
+mode: multi_reader_single_writer
+
+repo_write_lock:
+  status: free
+  holder: ""
+  ticket_id: ""
+  branch_name: ""
+  acquired_at: ""
+  expires_at: ""
+
+schema_lock:
+  status: free
+  holder: ""
+  ticket_id: ""
+  affected_targets: []
+  schema_version_before: ""
+  schema_version_after: ""
+  acquired_at: ""
+  expires_at: ""
+
+freshness_gate:
+  required_reads_before_write:
+    - management/master_register.csv
+    - state/project_state.yaml
+    - state/milestones.yaml
+    - ledger/decisions.md
+  required_checks_before_merge:
+    - latest_base_checked
+    - affected_tests_passed
+    - shared_files_rechecked
+    - schema_compatibility_checked
+
+rules:
+  read_only_parallel_allowed: true
+  write_parallel_allowed: false
+  schema_change_requires_lock: true
+  worktree_required_by_default: false

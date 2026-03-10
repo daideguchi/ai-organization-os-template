@@ -1,0 +1,7 @@
+{
+  "business_roots": {
+    "sauna": "/path/to/sauna-project",
+    "fx": "/path/to/FXProject",
+    "youtube": "/path/to/10_YouTube_Automation"
+  }
+}

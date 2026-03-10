@@ -1,0 +1,40 @@
+{
+  "organization_id": "ORG-STARTER-001",
+  "default_runtime_mode": "codex_terminal",
+  "default_entry_role": "boss",
+  "must_self_identify": true,
+  "roles": [
+    {
+      "role_id": "AI-ROLE-001",
+      "display_name": "マイク",
+      "role_name": "Boss",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/01_ボス.md",
+      "enabled": true
+    },
+    {
+      "role_id": "AI-ROLE-002",
+      "display_name": "アオイ",
+      "role_name": "企画係",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/02_企画係.md",
+      "enabled": true
+    },
+    {
+      "role_id": "AI-ROLE-003",
+      "display_name": "レン",
+      "role_name": "検証係",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/03_検証係.md",
+      "enabled": true
+    },
+    {
+      "role_id": "AI-ROLE-004",
+      "display_name": "ユイ",
+      "role_name": "財務係",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/04_財務係.md",
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "organization_id": "ORG-STARTER-001",
+  "updated_at": "2026-03-10T15:30:00+09:00",
+  "lines": [
+    {
+      "line_id": "LINE-001",
+      "from_org": "このMac本部",
+      "to_org": "事業ディレクトリ",
+      "kind": "hq_business",
+      "outbox_path": "00_本部連携/outbox",
+      "inbox_path": "00_本部連携/inbox",
+      "latest_path": "00_本部連携/latest"
+    },
+    {
+      "line_id": "LINE-002",
+      "from_org": "事業ディレクトリ",
+      "to_org": "担当ディレクトリ",
+      "kind": "business_role",
+      "outbox_path": "01_担当連携/outbox",
+      "inbox_path": "01_担当連携/inbox",
+      "handoff_path": "01_担当連携/handoff"
+    }
+  ]
+}

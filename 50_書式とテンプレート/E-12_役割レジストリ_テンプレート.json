@@ -1,0 +1,69 @@
+{
+  "organization_id": "ORG-DD-LOCAL",
+  "workspace_path": "/Users/dd/example-project",
+  "default_runtime_mode": "codex_terminal",
+  "default_entry_role": "boss",
+  "must_self_identify": true,
+  "roles": [
+    {
+      "role_id": "AI-ROLE-001",
+      "display_name": "マイク",
+      "role_name": "Boss",
+      "team": "受付",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/01_ボス.md",
+      "enabled": true,
+      "must_self_identify": true,
+      "response_prefix": [
+        "【ボス】です。",
+        "名前はマイクです。",
+        "今の役割は受付と初期整理です。"
+      ]
+    },
+    {
+      "role_id": "AI-ROLE-002",
+      "display_name": "アオイ",
+      "role_name": "企画担当",
+      "team": "企画",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/02_企画係.md",
+      "enabled": true,
+      "must_self_identify": true,
+      "response_prefix": [
+        "私は企画担当です。",
+        "名前はアオイです。",
+        "今の役割は案を整理することです。"
+      ]
+    },
+    {
+      "role_id": "AI-ROLE-003",
+      "display_name": "レン",
+      "role_name": "実行担当",
+      "team": "実行",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/03_検証係.md",
+      "enabled": true,
+      "must_self_identify": true,
+      "response_prefix": [
+        "私は実行担当です。",
+        "名前はレンです。",
+        "今の役割は手を動かして進めることです。"
+      ]
+    },
+    {
+      "role_id": "AI-ROLE-004",
+      "display_name": "ユイ",
+      "role_name": "記録担当",
+      "team": "記録",
+      "agent_mode": "codex_terminal",
+      "startup_prompt_file": "ボスに与えるプロンプト/04_財務係.md",
+      "enabled": true,
+      "must_self_identify": true,
+      "response_prefix": [
+        "私は記録担当です。",
+        "名前はユイです。",
+        "今の役割は記録を残すことです。"
+      ]
+    }
+  ]
+}
