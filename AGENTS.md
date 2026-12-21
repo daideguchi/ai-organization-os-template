@@ -1,8 +1,8 @@
 # AI組織OS — AGENTS.md
 
-## 公開ハーネス（v1.1.0）
+## 公開ハーネス（v1.2.0）
 
-この公開リポジトリは組織運用の汎用実装です。まず README.md と docs/HEADQUARTERS.md を読み、headquarters_template/AGENTS.md を入口とする
+この公開リポジトリは組織運用の汎用実装です。まず README.md と docs/CURRENT_HARNESS.md を読み、current_harness_template/AGENTS.md を入口とする
 本部プロファイルを利用してください。補助のタスク台帳は docs/WORKFLOW.md を参照し、
 `python -m unittest discover -s tests -v` と `python -m ai_org.demo` を実行してください。
 実際の事業台帳はこの公開リポジトリに入れず、別のプロジェクト正本の Git で管理します。

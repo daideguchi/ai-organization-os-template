@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-21",
+  "companyRoot": ".",
+  "departments": [
+    {
+      "id": "EXEC",
+      "name": "社長室",
+      "path": "00_社長室"
+    },
+    {
+      "id": "GA",
+      "name": "総務部",
+      "path": "10_総務部"
+    },
+    {
+      "id": "FIN",
+      "name": "経理部",
+      "path": "20_経理部"
+    },
+    {
+      "id": "SALES",
+      "name": "営業部",
+      "path": "30_営業部"
+    },
+    {
+      "id": "DEV",
+      "name": "開発部",
+      "path": "40_開発部"
+    },
+    {
+      "id": "BUS",
+      "name": "事業部",
+      "path": "50_事業部"
+    },
+    {
+      "id": "PR",
+      "name": "広報部",
+      "path": "60_広報部"
+    },
+    {
+      "id": "LEGAL",
+      "name": "法務部",
+      "path": "70_法務部"
+    },
+    {
+      "id": "HR",
+      "name": "人事部",
+      "path": "80_人事部"
+    },
+    {
+      "id": "ARCHIVE",
+      "name": "資料保管庫",
+      "path": "90_資料保管庫"
+    }
+  ],
+  "projectEntry": "00_社長室/20_プロジェクト入口/プロジェクト台帳.json",
+  "decisionRegistry": "00_社長室/30_意思決定/意思決定台帳.md",
+  "businessPortfolio": "50_事業部/事業一覧.yaml",
+  "operatingSystem": "00_社長室/10_AI組織運用基盤/README.md",
+  "recordPolicy": "00_社長室/10_AI組織運用基盤/10_記録ルール.md",
+  "skillRegistry": "00_社長室/10_AI組織運用基盤/30_スキル台帳.md",
+  "managementTools": "10_総務部/90_本部管理ツール",
+  "writeRulesNote": "上から先頭一致。担当IDは公開合成例。",
+  "writeRules": [
+    {
+      "pattern": "00_社長室/会社組織台帳.json",
+      "department": "EXEC",
+      "owner": "HUMAN-OWNER",
+      "writers": [
+        "HUMAN-OWNER"
+      ],
+      "approval": "owner",
+      "note": "構造・権限の決定は人間"
+    },
+    {
+      "pattern": "AGENTS.md",
+      "department": "EXEC",
+      "owner": "HUMAN-OWNER",
+      "writers": [
+        "HUMAN-OWNER"
+      ],
+      "approval": "owner",
+      "note": "共通入口"
+    },
+    {
+      "pattern": "README.md",
+      "department": "EXEC",
+      "owner": "AI-EXEC",
+      "writers": [
+        "AI-EXEC",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "公開例の入口"
+    },
+    {
+      "pattern": ".gitignore",
+      "department": "EXEC",
+      "owner": "HUMAN-OWNER",
+      "writers": [
+        "HUMAN-OWNER"
+      ],
+      "approval": "owner",
+      "note": "公開境界"
+    },
+    {
+      "pattern": "00_社長室/*",
+      "department": "EXEC",
+      "owner": "AI-EXEC",
+      "writers": [
+        "AI-EXEC",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "10_総務部/*",
+      "department": "GA",
+      "owner": "AI-GA",
+      "writers": [
+        "AI-GA",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "20_経理部/*",
+      "department": "FIN",
+      "owner": "AI-FIN",
+      "writers": [
+        "AI-FIN",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "30_営業部/*",
+      "department": "SALES",
+      "owner": "AI-SALES",
+      "writers": [
+        "AI-SALES",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "40_開発部/*",
+      "department": "DEV",
+      "owner": "AI-DEV",
+      "writers": [
+        "AI-DEV",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "50_事業部/*",
+      "department": "BUS",
+      "owner": "AI-BUS",
+      "writers": [
+        "AI-BUS",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "60_広報部/*",
+      "department": "PR",
+      "owner": "AI-PR",
+      "writers": [
+        "AI-PR",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "70_法務部/*",
+      "department": "LEGAL",
+      "owner": "AI-LEGAL",
+      "writers": [
+        "AI-LEGAL",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "80_人事部/*",
+      "department": "HR",
+      "owner": "AI-HR",
+      "writers": [
+        "AI-HR",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    },
+    {
+      "pattern": "90_資料保管庫/*",
+      "department": "ARCHIVE",
+      "owner": "AI-ARCHIVE",
+      "writers": [
+        "AI-ARCHIVE",
+        "HUMAN-OWNER"
+      ],
+      "approval": "normal",
+      "note": "合成例。実際の担当に調整"
+    }
+  ]
+}
