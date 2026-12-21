@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "actors": {
+    "human-owner": "human_owner",
+    "coordinator": "coordinator",
+    "builder": "worker",
+    "builder2": "worker",
+    "reviewer": "reviewer"
+  }
+}

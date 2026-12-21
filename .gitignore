@@ -11,3 +11,9 @@ __pycache__/
 /60_すぐ使うセット/63_AI組織ポータル/99_runtime/portal_runtime.sqlite3
 /60_すぐ使うセット/63_AI組織ポータル/99_runtime/portal_runtime_config.json
 /60_すぐ使うセット/63_AI組織ポータル/99_runtime/.portal_server.pid
+
+# Do not publish local project records from this public template checkout
+/.ai-org/
+*.pyc
+.env
+.env.*

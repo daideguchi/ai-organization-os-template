@@ -1,109 +1,75 @@
-# AI組織OS 公開テンプレート
+# AI Organization OS — AI組織OS
 
-このフォルダは、  
-`AI組織を導入したい場所へ、そのまま置いて使うパッケージ`
-です。
+**A Git-friendly, local-first harness for managing AI agents as a team.**
 
-難しく考えなくて大丈夫です。  
-まずは、
-`このフォルダを置く`
-`AIを立ち上げる`
-`最初の1枚を渡す`
-の3つだけです。
+AI agents can work quickly, but handoffs, overlapping edits, unclear authority and unsupported completion reports make long-running projects difficult to manage. AI Organization OS provides a reusable organization model plus an executable, auditable workflow ledger for agent-assisted development.
 
-## まず見るもの
+**v1.0.0** · **MIT** · Python 3.10+ · Offline, standard library only
 
-人間は、まずこの2つだけ見れば大丈夫です。
+- [日本語の導入ガイド](docs/README.ja.md)
+- [Workflow and integration with Codex / Claude Code / Gemini / OpenCode](docs/WORKFLOW.md)
+- [Security boundaries](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Verification](docs/VERIFICATION.md)
 
-1. `00_最初にAIへ渡す.md`
-2. `01_DBはこう考える.md`
+## Try it in two commands
 
-AI は、まず `AGENTS.md` を読みます。
+From this repository:
 
-## 使い方
+```sh
+python -m ai_org.demo
+python -m unittest discover -s tests -v
+```
 
-1. `000_AI組織` を導入したいディレクトリへ置く
-2. その導入先ディレクトリでターミナルを開く
-3. AI を立ち上げる
-4. `00_最初にAIへ渡す.md` をAIへ渡す
-5. AI と一緒に、ゴールとマイルストーンを決める
-6. 役割配置と最初の一歩を決める
+The demo creates a temporary synthetic project, records a scoped task, checks allowed paths, captures evidence, records independent review, rejects premature work on an approval-required task, and verifies the ledger. No AI subscription, API key, network or external operation is required.
 
-## root で大事なもの
+## What the harness does
 
-最初は、次だけ見れば十分です。
+| Component | Implemented behavior |
+|---|---|
+| Role registry | Coordinator, worker, independent reviewer, human owner |
+| Task ledger | Explicit task IDs, dependencies, states and handoffs |
+| Scope coordination | Detect overlapping active scopes and check candidate paths |
+| Approval records | Require human-owner role decision for tasks classified as external; reset on handoff |
+| Verification | Capture SHA-256 of scoped artifact files; require evidence before review |
+| Review | Reject self-review; accept or request rework; verify artifact bytes before acceptance |
+| Audit | Replay events, validate state transitions and hash-chain integrity, report evidence drift |
+| Agent integration | JSON CLI plus AGENTS.md and portable workflow instructions |
 
-- `00_最初にAIへ渡す.md`
-- `01_DBはこう考える.md`
-- `AGENTS.md`
-- `AI組織ポータルを開く.command`
+The original Japanese organization rules, templates, seed records and local portal remain available in their existing paths. They are historical/manual resources: the new ledger is the maintained executable core, and the historical portal is **not** connected to this new ledger.
 
-`AI組織ポータルを開く.command` が、
-このパッケージの入口です。
+## Use it with an agent
 
-ポータルは、
-`実ファイル -> SQLite -> 画面用JSON -> ブラウザ`
-の順で動きます。
+Run commands from this checkout; `--root` points to your separate, existing project directory. The default policy uses **synthetic role labels**. A real operator should create a trusted policy with their own actors before initializing.
 
-つまり、
-見た目はやさしくても、
-中ではちゃんと DB を使って整理しています。
+```sh
+python -m ai_org --root /path/to/project init
+python -m ai_org --root /path/to/project create T1 --actor coordinator --owner builder --title "Write release notes" --scope docs
+python -m ai_org --root /path/to/project claim T1 --actor builder
+python -m ai_org --root /path/to/project check-scope T1 --actor builder --path docs/release.md
+```
 
-## この公開テンプレートの考え方
+After the worker actually creates the scoped artifact and performs its independent checks:
 
-この repo は、
-`そのまま導入できる公開テンプレート`
-です。
+```sh
+python -m ai_org --root /path/to/project submit T1 --actor builder --evidence docs/release.md --verification "Manually reviewed the document and source references"
+python -m ai_org --root /path/to/project review T1 --actor reviewer --decision accept --note "Independently checked the evidence and scope"
+python -m ai_org --root /path/to/project audit
+```
 
-考え方はシンプルです。
+For real work, the worker and reviewer must be distinct authorized participants; copying the example is not a genuine independent review. The example is illustrative, and commands that involve a real project require the actual file to exist.
 
-1. この repo は公開用の型です
-2. 自分の環境へ入れる時は `000_AI組織` として丸ごと置きます
-3. 案件の中へ一部だけ入れたい時は `60_すぐ使うセット` を使います
-4. 自分専用の細かい運用や記録は、別の private repo やローカルで持ちます
+## Important limits
 
-詳しく見たい時:
+This is a **local workflow and record-keeping harness**, not an autonomous agent runner, OS sandbox, authentication service, or remote lock manager. Actor names and approval records are not authenticated identities or permission tokens. The CLI does not execute shell commands, launch agents, authorize external actions, push commits, or enforce arbitrary file writes. SHA-256 verifies bytes, not factual truth, safety, or quality. Human approval and external security controls remain necessary. See [security boundaries](SECURITY.md).
 
-- `40_導入と使い方/D-14_母艦と持ち出しの使い分け.md`
-- `30_開発とデータ/C-11_ローカルAIと常駐AIの運用標準.md`
+Your project ledger is `.ai-org/policy.json` and `.ai-org/ledger.json`. Keep it in a private Git repository if it contains internal context; inspect before committing. The public template repository must never receive private operational records.
 
-## Git の考え方
+## Original templates
 
-この公開版は、
-`配れるテンプレート`
-として使う前提です。
+- `10_構想と議論` — organization principles
+- `20_ルールと統治` — governance and authority
+- `30_開発とデータ` — development and source-of-truth patterns
+- `40_導入と使い方` — original onboarding guides
+- `50_書式とテンプレート`, `60_すぐ使うセット` — reusable templates and legacy portal
+- `70_事業別パック` — organization use cases
 
-- `main`
-  公開してよいテンプレートを育てる場所
-- branch
-  大きい実験や一時的な試作を分けたい時だけ使う
-
-つまり、
-普段は `main` で育ててよいです。
-
-## フォルダの意味
-
-- `10_構想と議論`
-  AI組織OSで何を目指すか、なぜそう考えるかを見る棚です。
-- `20_ルールと統治`
-  人間とAIが共通で守るルールを見る棚です。
-- `30_開発とデータ`
-  開発、DB、AGENTS、Git、進め方の背骨を見る棚です。
-- `40_導入と使い方`
-  初めて導入する時の説明や手順を見る棚です。
-- `50_書式とテンプレート`
-  書式の元になる型を見る棚です。
-- `60_すぐ使うセット`
-  そのまま持っていきやすい実用品の棚です。
-- `70_事業別パック`
-  事業の種類ごとに、どう型を当てるかを見る棚です。
-
-## DBを詳しく見たいとき
-
-- `01_DBはこう考える.md`
-- `30_開発とデータ/C-10_AI組織_最小DB設計標準.md`
-- `50_書式とテンプレート/E-17_最小DB初期化_SQLite.sql`
-
-## 一文でまとめる
-
-`このパッケージは、導入先に置いて、最初の1枚をAIへ渡すところから始める。`
+[MIT license](LICENSE). The maintained core is intentionally model- and vendor-neutral.
