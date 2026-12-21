@@ -2,13 +2,35 @@
 
 **A Git-friendly, local-first harness for managing AI agents as a team.**
 
-AI agents can work quickly, but handoffs, overlapping edits, unclear authority and unsupported completion reports make long-running projects difficult to manage. AI Organization OS provides a reusable organization model plus an executable, auditable workflow ledger for agent-assisted development.
+The public **headquarters harness** represents the current AI organization
+operating model: a shared AGENTS entry, three AI roles, independent product
+Git repositories, registry-based routing and ownership, canonical records,
+skills, Git verification and audit. It is a sanitized reusable public profile,
+not a mirror of the private organization.
 
-**v1.0.0** · **MIT** · Python 3.10+ · Offline, standard library only
+**v1.1.0** · **MIT** · Python 3.10+ · Offline, standard library only
 
+- [Current headquarters profile and setup](docs/HEADQUARTERS.md)
 - [日本語の導入ガイド](docs/README.ja.md)
-- [Workflow and integration with Codex / Claude Code / Gemini / OpenCode](docs/WORKFLOW.md)
+- [Optional task/evidence workflow](docs/WORKFLOW.md)
 - [Security boundaries](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Verification](docs/VERIFICATION.md)
+
+## Start with the headquarters harness
+
+```sh
+python -m ai_org.hq init ./example-headquarters
+python -m ai_org.hq --root ./example-headquarters audit
+python -m ai_org.hq --root ./example-headquarters route EXAMPLE-PRODUCT
+```
+
+This creates a synthetic, independent headquarters skeleton with AGENTS.md,
+a role/ownership registry, departments, product routing, existing plan,
+decision and handoff ledgers, a skill registry and portable audit. The example
+is not an actual business or a live integration. See [current headquarters
+profile](docs/HEADQUARTERS.md) for a precise mapping and exclusions.
+
+The separate task/evidence workflow below is an optional supplement introduced
+in v1.0.0, **not the existing production headquarters harness**.
 
 ## Try it in two commands
 

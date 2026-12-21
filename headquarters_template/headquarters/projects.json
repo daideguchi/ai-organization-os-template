@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "EXAMPLE-PRODUCT",
+      "name": "Synthetic example product",
+      "department": "DEV",
+      "owner": "product-agent",
+      "repository": "https://example.invalid/example-product.git",
+      "canonicalBranch": "main",
+      "workspace": "../example-product",
+      "example": true
+    }
+  ]
+}

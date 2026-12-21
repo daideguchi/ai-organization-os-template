@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-21
+
+- Clarify v1.0.0 was a newly implemented optional task ledger, not the private operating harness.
+- Add a sanitized current headquarters profile: canonical Git, three AI roles, registries, first-match write rules, existing records, skills and portable audit.
+- Add bootstrap, route, check-write and local Git status commands.
+- Keep the legacy portal and private provider/production workflows excluded from this profile.
+
 ## 1.0.0 — 2026-12-21
 
 - Refresh the public AI Organization OS with a model-neutral executable
