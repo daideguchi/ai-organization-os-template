@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {"id": "operate-headquarters", "path": "skills/operate-headquarters/SKILL.md"}
+  ]
+}

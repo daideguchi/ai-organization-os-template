@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "actors": {
+    "human-owner": "human_owner",
+    "hq-agent": "headquarters",
+    "admin-agent": "department",
+    "dev-agent": "department",
+    "business-agent": "department",
+    "product-agent": "product"
+  },
+  "departments": [
+    {"id": "HQ", "path": "headquarters"},
+    {"id": "ADMIN", "path": "departments/administration"},
+    {"id": "DEV", "path": "departments/development"},
+    {"id": "BUSINESS", "path": "departments/business"}
+  ],
+  "projectRegistry": "headquarters/projects.json",
+  "skillRegistry": "headquarters/skills.json",
+  "writeRules": [
+    {"pattern": "headquarters/organization.json", "department": "HQ", "owner": "human-owner", "writers": ["human-owner"]},
+    {"pattern": "headquarters/*", "department": "HQ", "owner": "hq-agent", "writers": ["hq-agent", "human-owner"]},
+    {"pattern": "departments/administration/*", "department": "ADMIN", "owner": "admin-agent", "writers": ["admin-agent", "human-owner"]},
+    {"pattern": "departments/development/*", "department": "DEV", "owner": "dev-agent", "writers": ["dev-agent", "human-owner"]},
+    {"pattern": "departments/business/*", "department": "BUSINESS", "owner": "business-agent", "writers": ["business-agent", "human-owner"]},
+    {"pattern": "skills/*", "department": "HQ", "owner": "hq-agent", "writers": ["hq-agent", "human-owner"]},
+    {"pattern": "AGENTS.md", "department": "HQ", "owner": "human-owner", "writers": ["human-owner"]},
+    {"pattern": ".gitignore", "department": "HQ", "owner": "human-owner", "writers": ["human-owner"]}
+  ]
+}
