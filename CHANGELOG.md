@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-21
+
+- Preserve the actual ten-department headquarters layout, file names, registry shapes and public-safe source rules in a new source-derived current edition.
+- Port the portable audit's role/decision/project/portfolio cross-checks, first-match ownership, date warnings, dashboard change checks and local Git status.
+- Clearly distinguish earlier generic examples from this source-derived public edition. Keep private operating data and enterprise-only code excluded.
+
 ## 1.1.0 — 2026-12-21
 
 - Clarify v1.0.0 was a newly implemented optional task ledger, not the private operating harness.

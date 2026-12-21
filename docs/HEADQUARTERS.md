@@ -1,3 +1,5 @@
+> **Earlier generic public profile (v1.1.0).** For the source-derived current headquarters structure use [CURRENT_HARNESS.md](CURRENT_HARNESS.md) and `ai_org.current`.
+
 # Headquarters harness — public operating profile
 
 The maintained public headquarters profile follows the current operating

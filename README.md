@@ -8,29 +8,31 @@ Git repositories, registry-based routing and ownership, canonical records,
 skills, Git verification and audit. It is a sanitized reusable public profile,
 not a mirror of the private organization.
 
-**v1.1.0** · **MIT** · Python 3.10+ · Offline, standard library only
+**v1.2.0** · **MIT** · Python 3.10+ · Offline, standard library only
 
-- [Current headquarters profile and setup](docs/HEADQUARTERS.md)
+- [Current source-derived headquarters and setup](docs/CURRENT_HARNESS.md) · [Earlier generic example](docs/HEADQUARTERS.md)
 - [日本語の導入ガイド](docs/README.ja.md)
 - [Optional task/evidence workflow](docs/WORKFLOW.md)
 - [Security boundaries](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Verification](docs/VERIFICATION.md)
 
-## Start with the headquarters harness
+## Use the current headquarters harness
+
+The **source-derived current edition** uses the same ten-department Japanese
+structure, root AGENTS entry, canonical registry and ledger paths, and
+public-safe shared operating rules as the maintained headquarters.
+Only synthetic examples and portable checks are included.
 
 ```sh
-python -m ai_org.hq init ./example-headquarters
-python -m ai_org.hq --root ./example-headquarters audit
-python -m ai_org.hq --root ./example-headquarters route EXAMPLE-PRODUCT
+python -m ai_org.current init ./example-headquarters
+python -m ai_org.current --root ./example-headquarters audit
+python -m ai_org.current --root ./example-headquarters route EXAMPLE-PRODUCT
 ```
 
-This creates a synthetic, independent headquarters skeleton with AGENTS.md,
-a role/ownership registry, departments, product routing, existing plan,
-decision and handoff ledgers, a skill registry and portable audit. The example
-is not an actual business or a live integration. See [current headquarters
-profile](docs/HEADQUARTERS.md) for a precise mapping and exclusions.
-
-The separate task/evidence workflow below is an optional supplement introduced
-in v1.0.0, **not the existing production headquarters harness**.
+See [current source correspondence and audit coverage](docs/CURRENT_HARNESS.md).
+The full private PowerShell audit and live portal/business integrations are
+not reproduced here. The v1.1 English example profile and v1.0 task/evidence
+workflow are optional earlier public examples, not the production headquarters
+harness.
 
 ## Try it in two commands
 

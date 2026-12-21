@@ -1,18 +1,18 @@
-# AI組織OS ハーネス v1.1.0
+# AI組織OS ハーネス v1.2.0
 
 AIが単発の会話で終わらず、役割を持ち、Git正本を参照し、範囲を守って作業し、証拠と引き継ぎを残すための運用基盤です。
 Codex、Claude Code、Gemini、OpenCodeなどを利用する人が、共通の運用手順と台帳を採用できます。モデルの実行・認証・契約は各ツール側で管理します。
 
 ## 現行の本部構造を使う
 
-本部AI・部署AI・製品AIの3役、独立Git正本、組織・プロジェクト・スキル台帳、先頭一致の書込み規則、既存記録、監査の公開用プロファイルを追加しました。
+現行の10部署・実際の台帳パスとスキーマ・共通規約の公開可能な文面・監査の移植部分を current_harness_template に収録しました。
 
 ```sh
-python -m ai_org.hq init ./example-headquarters
-python -m ai_org.hq --root ./example-headquarters audit
+python -m ai_org.current init ./example-headquarters
+python -m ai_org.current --root ./example-headquarters audit
 ```
 
-非公開本部そのものではなく、実データを取り除いた再利用用の再構成です。詳細は[対応表](HEADQUARTERS.md)。先に実装したタスク・証拠台帳は独立した補助機能で、私的本部と同期しません。
+非公開本部そのものではなく、実データを取り除いた再利用用の再構成です。詳細は[現行正本との対応表](CURRENT_HARNESS.md)。先に実装したタスク・証拠台帳は独立した補助機能で、私的本部と同期しません。
 
 ## 補助タスクCLIを動かす（無料・オフライン）
 

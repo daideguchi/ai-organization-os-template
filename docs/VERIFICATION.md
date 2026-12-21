@@ -35,3 +35,14 @@ created a synthetic temporary repository and checked clean/untracked state;
 remote read-back remained explicitly false. The actual private enterprise
 audit, real project routing or live remote operations are not verified by
 these tests. Hosted checks and non-Linux runtimes remain unverified.
+
+## v1.2.0 source-derived current headquarters (2026-12-21)
+
+Linux Python 3.12.16 and 3.13.5: 83/83 tests each (44 task, 14 generic
+headquarters and 25 current headquarters tests). Portable current template
+audit: 32 files, ten departments, one synthetic project, zero issues and
+zero warnings on the recorded test date. Tests cover real Git initialization
+and local commits in temporary synthetic repositories, cross-reference
+errors, ownership violations, missing file and dashboard-change checks.
+The full private PowerShell audit, real business data, external model
+execution and live remote synchronization are not verified by these tests.

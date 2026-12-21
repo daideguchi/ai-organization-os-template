@@ -1,0 +1,5 @@
+businesses:
+  - id: EXAMPLE-BUSINESS
+    project_ids:
+      - EXAMPLE-PRODUCT
+    management_record: '50_事業部/サンプル事業/状況.yaml'
